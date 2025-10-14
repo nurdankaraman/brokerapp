@@ -33,7 +33,7 @@
 
 
 ## RUN THE PROJECT VIA POSTMAN
-### Postman: Authorization  → Basic Auth → username/password gir (admin/admin123)
+### Postman: Authorization  → Basic Auth → username/password (admin/admin123)
 
 
 ## SWAGGER:
