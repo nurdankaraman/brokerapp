@@ -1,9 +1,9 @@
 package com.challenge.brokerapp.api.controller;
 
 import com.challenge.brokerapp.application.dto.response.AssetResponse;
+import com.challenge.brokerapp.application.interfaces.CustomerProvider;
 import com.challenge.brokerapp.application.usecase.AssetUseCase;
 import com.challenge.brokerapp.domain.model.entity.Customer;
-import com.challenge.brokerapp.infrastructure.security.AuthenticatedCustomerProvider;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,14 +20,14 @@ import java.util.UUID;
 public class AssetController {
 
     private final AssetUseCase assetUseCase;
-    private final AuthenticatedCustomerProvider authenticatedCustomerProvider;
+    private final CustomerProvider customerProvider;
 
 
     @GetMapping
     public ResponseEntity<List<AssetResponse>> getAssets(@RequestParam UUID customerId) {
-        Customer current = authenticatedCustomerProvider.getAuthenticatedCustomer();
+        Customer current = customerProvider.getAuthenticatedCustomer();
 
-        if (!authenticatedCustomerProvider.isAdmin()) {
+        if (!customerProvider.isAdmin()) {
             customerId = current.getId();
         }
         return ResponseEntity.ok(assetUseCase.getAssetsByCustomer(customerId));

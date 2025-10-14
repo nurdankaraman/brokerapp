@@ -2,10 +2,7 @@ package com.challenge.brokerapp.application.dto.response;
 
 import com.challenge.brokerapp.domain.model.enums.OrderSide;
 import com.challenge.brokerapp.domain.model.enums.OrderStatus;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -14,6 +11,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class OrderResponse {
     private UUID id;
     private UUID customerId;

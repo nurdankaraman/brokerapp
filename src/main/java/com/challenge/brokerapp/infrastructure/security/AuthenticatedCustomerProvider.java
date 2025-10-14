@@ -1,5 +1,6 @@
 package com.challenge.brokerapp.infrastructure.security;
 
+import com.challenge.brokerapp.application.interfaces.CustomerProvider;
 import com.challenge.brokerapp.domain.exception.AuthenticatedCustomerNotFoundException;
 import com.challenge.brokerapp.domain.model.entity.Customer;
 import com.challenge.brokerapp.domain.model.enums.Role;
@@ -13,10 +14,11 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class AuthenticatedCustomerProvider {
+public class AuthenticatedCustomerProvider implements CustomerProvider {
 
     private final JpaCustomerRepository customerRepository;
 
+    @Override
     public Customer getAuthenticatedCustomer() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String username = auth.getName();
@@ -28,6 +30,7 @@ public class AuthenticatedCustomerProvider {
         return getAuthenticatedCustomer().getId();
     }
 
+    @Override
     public boolean isAdmin() {
         return getAuthenticatedCustomer().getRole() == Role.ADMIN;
     }
