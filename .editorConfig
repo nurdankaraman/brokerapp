@@ -1,0 +1,18 @@
+root = true
+
+[*.java]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+insert_final_newline = true
+wrap_comments = true
+
+ij_java_continuation_indent_size = 8
+ij_java_method_parameters_wrap = wrap_if_long
+ij_java_method_call_arguments_wrap = wrap_if_long
+ij_java_chained_method_calls_wrap = wrap_always
+ij_java_extends_list_wrap = wrap_if_long
+ij_java_implements_list_wrap = wrap_if_long
+ij_java_binary_operation_wrap = wrap_if_long
+ij_java_assignment_wrap = wrap_if_long
+ij_java_if_brace_force = always
